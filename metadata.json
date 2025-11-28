@@ -1,0 +1,8 @@
+{
+  "name": "Evolución Tecnológica IA",
+  "description": "Una tienda de comercio electrónico de vanguardia impulsada por la IA de Gemini. Explore productos, obtenga recomendaciones personalizadas, genere contenido multimedia y converse con nuestro asistente de voz avanzado.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ]
+}

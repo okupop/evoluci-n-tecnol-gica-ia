@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <link id="favicon" rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evolución Tecnológica IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Definición de Variables CSS para Temas */
+      :root {
+        /* Tema Claro (Light Mode) */
+        --color-primary: #0D6EFD;
+        --color-primary-dark: #0B5ED7;
+        --color-secondary: #6C757D;
+        --color-background: #F3F4F6; /* Gray-100 */
+        --color-surface: #FFFFFF;
+        --color-on-surface: #111827; /* Gray-900 */
+        --color-on-surface-variant: #4B5563; /* Gray-600 */
+      }
+
+      .dark {
+        /* Tema Oscuro (Dark Mode - Colores Originales) */
+        --color-primary: #0D6EFD;
+        --color-primary-dark: #0B5ED7;
+        --color-secondary: #6C757D;
+        --color-background: #121212;
+        --color-surface: #1E1E1E;
+        --color-on-surface: #E0E0E0;
+        --color-on-surface-variant: #B0B0B0;
+      }
+
+      /* Animación Pop */
+      @keyframes pop {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.5); }
+        100% { transform: scale(1); }
+      }
+      .animate-pop {
+        animation: pop 0.3s ease-in-out;
+      }
+      
+      /* Transiciones de color suaves */
+      body, div, nav, button, input {
+        transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 300ms;
+      }
+
+      /* Animación de Transición de Vistas */
+      @keyframes fadeSlideUp {
+        0% {
+          opacity: 0;
+          transform: translateY(15px) scale(0.98);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .view-animate {
+        /* Solo anima si el usuario no ha solicitado reducir el movimiento */
+        @media (prefers-reduced-motion: no-preference) {
+          animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'primary': 'var(--color-primary)',
+              'primary-dark': 'var(--color-primary-dark)',
+              'secondary': 'var(--color-secondary)',
+              'background': 'var(--color-background)',
+              'surface': 'var(--color-surface)',
+              'on-surface': 'var(--color-on-surface)',
+              'on-surface-variant': 'var(--color-on-surface-variant)',
+            }
+          }
+        }
+      }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.27.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-background text-on-surface">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
